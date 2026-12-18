@@ -1,16 +1,17 @@
 # Third-Person Action Prototype - Unreal Engine 5 (C++)
 
-Technical prototype of a third-person character controller, physics interactions, hitscan combat, and shader-driven elements built natively with **C++** and **Blueprints** in **Unreal Engine 5**.
+Technical prototype of a third-person character controller, physics interactions, hitscan combat, shader-driven elements, and complete level design built with **C++** and **Blueprints** in **Unreal Engine 5**.
 
 Developed for the **Graphics Engines** course as part of the **Master's Degree in Video Game Design and Development** at Universitat Oberta de Catalunya (UOC).
 
-## 🎥 Video Demos
+## Video Demos
 - **Milestone 1 (PAC 1) Showcase:** [Watch on YouTube](https://www.youtube.com/watch?v=phF6DxUIqK8&t=3s)
 - **Milestone 2 (PAC 2) Showcase:** [Watch on YouTube](https://youtu.be/UFBHweaRsiY?si=NGVNAXlgcCry3XNS)
+- **Milestone 3 (PAC 3) Showcase:** [Watch on YouTube](TU_ENLACE_DE_YOUTUBE)
 
 ---
 
-## 🎮 Controls
+## Controls
 
 | Input | Action |
 | :--- | :--- |
@@ -22,7 +23,23 @@ Developed for the **Graphics Engines** course as part of the **Master's Degree i
 
 ---
 
-## ⚙️ Key Implementations
+## Key Implementations
+
+### Milestone 3 (PAC 3 — Level Design, World Building & Environment)
+- **BSP Blockout (`Level_02_Blocking`):**
+  - Greybox level designed strictly with **BSP Geometry Brushes** (`Box`, `Cylinder`, `Linear Stair`) aligned to a modular grid (`Grid Snapping`) using real-world scale (`1uu = 1cm`).
+  - Demonstrates **Additive & Subtractive** brushwork (hollow guardhouse with doorway and windows) and vertex/edge manipulation via **Brush Editing** (pitched roof).
+  - Structured around clear player flow, verticality, combat cover, flanking walkway, and a distant landmark tower visible from spawn.
+- **Environment Art & World Building (`Level_02_Final`):**
+  - **Landscape & Multi-Layer Material (`M_Terreno`):** Sculpted surrounding terrain and moat with a custom PBR landscape material combining `LandscapeLayerCoords` and dual `LandscapeLayerBlend` nodes (`Base Color` & `Normal`, `Roughness = 1.0`) for **Weight-Blended** painting (`Grass`, `Rock`, `Soil`) using **Fab / Quixel Megascans** textures.
+  - **Modular Architecture & Props:** Full greybox-to-art pass replacing BSP geometry with **InfinityBlade: Grasslands** ruins, stairs, bridge, statues, and landmark tower, complemented by **Fab / Quixel** 3D boulders and dynamic water via the **Water Plugin**.
+  - **Foliage System:** Populated perimeter hills and ruin borders with instanced trees, bushes, and ground vegetation using **Foliage Mode**.
+- **Atmosphere, Lighting & VFX:**
+  - **Dynamic Day/Night Cycle:** Driven in the Level Blueprint by rotating a movable `DirectionalLight` on the `Pitch` axis via `Event Tick` (`Delta Seconds * DaySpeed`), paired with real-time `SkyLight` capture and `ExponentialHeightFog`.
+  - **Niagara GPU Rain (`NG_Rain`):** Custom GPU-simulated particle system (`Fountain` emitter, `Fixed` bounds, linear velocity, velocity-aligned non-uniform sprites) dynamically anchored above the player character via Level Blueprint.
+  - **Ambient Details:** `WindDirectionalSource` for vegetation movement and an interactive campfire zone combining `P_Fire`, warm `PointLight`, and 3D distance-attenuated audio (`Fire01`).
+- **Gameplay Integration:**
+  - Full traversal and combat validation with `BP_PlayerCharacter` and static `BP_EnemyActor` targets placed across the combat arena and sanctuary approach.
 
 ### Milestone 2 (PAC 2 — Physics, Line Tracing, Interfaces & Materials)
 - **Custom Collision & Overlap Volumes:**
@@ -55,16 +72,16 @@ Developed for the **Graphics Engines** course as part of the **Master's Degree i
 
 ---
 
-## 🛠️ Tech Stack & Environment
-- **Engine:** Unreal Engine 5 (Lumen Global Illumination & Reflections enabled)
-- **Language:** C++17 / C++20
+## Tech Stack & Environment
+- **Engine:** Unreal Engine 5 (Lumen Global Illumination & Reflections, Water Plugin, Niagara VFX)
+- **Language:** C++17 / C++20 & Blueprints
 - **IDE:** Visual Studio 2022
-- **Assets:** Paragon: Lt. Belica & Starter Content (Epic Games Marketplace)
+- **Assets:** Paragon: Lt. Belica, InfinityBlade: Grasslands, Fab / Quixel Megascans & Starter Content
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 1. Clone the repository.
 2. Right-click `MyProject.uproject` and select **Generate Visual Studio project files**.
 3. Open `MyProject.sln` in Visual Studio, set the configuration to **Development Editor / Win64**, and build the solution (`Ctrl + Shift + B`).
-4. Double-click `MyProject.uproject` to open the project in Unreal Engine 5 (`Level_01` is set as the default startup map).
+4. Double-click `MyProject.uproject` to open the project in Unreal Engine 5 (`Level_02_Final` is set as the default startup map; `Level_02_Blocking` and `Level_01` are available in `Content/Levels`).
